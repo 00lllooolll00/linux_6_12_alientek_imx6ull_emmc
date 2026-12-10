@@ -5,6 +5,7 @@ config:
 
 build: 
     make O=build ARCH=arm CROSS_COMPILE={{cross_compile}} -j{{num_cpus()}} zImage 
+    make O=build ARCH=arm CROSS_COMPILE={{cross_compile}} nxp/imx/imx6ull-alientek-emmc.dtb
     make O=build ARCH=arm CROSS_COMPILE={{cross_compile}} compile_commands.json 
     
 rebuild:clean config build
