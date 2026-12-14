@@ -3,11 +3,13 @@ cross_compile := "arm-linux-gnueabihf-"
 config:
     make O=build ARCH=arm CROSS_COMPILE={{cross_compile}} imx6ull_alientek_defconfig
 
-build: 
+build: dtb
     make O=build ARCH=arm CROSS_COMPILE={{cross_compile}} -j{{num_cpus()}} zImage 
-    make O=build ARCH=arm CROSS_COMPILE={{cross_compile}} nxp/imx/imx6ull-alientek-emmc.dtb
     make O=build ARCH=arm CROSS_COMPILE={{cross_compile}} compile_commands.json 
-    
+
+dtb:
+    make O=build ARCH=arm CROSS_COMPILE={{cross_compile}} nxp/imx/imx6ull-alientek-emmc.dtb
+        
 rebuild:clean config build
     
 clean:
